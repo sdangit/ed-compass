@@ -726,3 +726,19 @@ passed at `7647987`, including strict Clippy. The
 [integration run](https://github.com/sdangit/ed-compass/actions/runs/45548348535)
 passed at `1ec26b5` on Windows and Apple Silicon, including the Windows
 60-second pipeline soak and the Mac bundle verification and artifact upload.
+
+## 2026-12-03 — upstream README synchronization
+
+Fast-forwarded `main` from `7647987` to `e9687e6` and merged it into
+`macos-port` at `117370e`. The four upstream commits add a Patreon link and
+badge to the README. The app remains at v0.6.4.
+
+All 487 local tests passed with access to the macOS Application Support
+directory. Formatting, strict Clippy, and whitespace checks passed. The
+packaging script verified the arm64 bundle and its ad-hoc signature, and the
+bundled MIT notice matched the root license. A 60-second headless Landscape
+run from the bundle wrote a FLAC capture, JSON sidecar, and PNG export.
+
+The [mirror's Windows check](https://github.com/sdangit/ed-compass/actions/runs/47245637206)
+passed at `e9687e6`. Both the Windows and Apple Silicon jobs passed for the
+[integration merge](https://github.com/sdangit/ed-compass/actions/runs/47245968395).
