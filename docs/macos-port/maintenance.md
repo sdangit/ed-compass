@@ -74,12 +74,32 @@ keeps already-pushed history stable and records exactly which upstream state was
 integrated. Avoid cherry-picking upstream commits unless an urgent isolated fix
 cannot wait for the next complete merge.
 
-After every upstream merge:
+Keep the fork's changes together at the top of `README.md`. Everything after
+the `<!-- upstream-readme -->` line should match `main:README.md` byte for
+byte, including the final newline if present. Check this after every sync
+and update the introduction when the fork's features change.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+from subprocess import check_output
+
+marker = b"<!-- upstream-readme -->\n"
+readme = Path("README.md").read_bytes()
+upstream = check_output(["git", "show", "main:README.md"])
+if readme.count(marker) != 1 or readme.partition(marker)[2] != upstream:
+    raise SystemExit("The upstream README section differs from main")
+PY
+```
+
+After every upstream merge, run the integration checks.
 
 ```sh
 cargo test --all-targets
 cargo clippy --all-targets -- -D warnings
 packaging/macos/package.sh
+git diff --check
+git diff --cached --check
 ```
 
 Then repeat the short live smoke test: bundled launch, Loopback analysis,

@@ -1,13 +1,62 @@
+# ED Compass for macOS · Apple Silicon
+
+This fork of [A Zimin’s ED-Compass](https://github.com/kay-dutch/ed-compass)
+runs alongside Elite Dangerous in CrossOver. Route game audio through Loopback
+and keep the analyzer open in its own window, including on a second display.
+
+**[Build and set up the Mac app](docs/macos-port/usage.md)** ·
+[Validation log](docs/macos-port/test-log.md) ·
+[Maintenance](docs/macos-port/maintenance.md)
+
+## What this fork adds
+
+- **Mac app and setup.** The native arm64 app uses Metal by default. First
+  launch suggests an input, capture library, CrossOver journal folder and
+  appearance. Open **ED Compass → Settings…** with **⌘,** to change settings
+  while the analyzer stays visible. Choose System, Light or Dark appearance.
+- **Core Audio capture.** The app opens only the selected input and retries
+  that device if it disappears. A reconnect within 30 seconds at the same
+  format preserves history and marks the gap. Queue and dropped-frame
+  counters help diagnose interruptions.
+- **Waterfall navigation.** Drag the overview to inspect earlier audio, zoom
+  in time or frequency, and select **Live** to resume scrolling. Explore
+  20 Hz to 24 kHz where the input allows, switch between logarithmic and
+  linear scales, save named views and choose from four palettes. The last
+  view reopens at the live edge.
+- **Channel comparisons.** Inspect individual channels, stereo pairs or
+  surround groups in synchronized lanes, with separate Raw and Excess
+  histories. A mute dragged in any lane applies to the combined detectors.
+  The resizable Events table lines up signal details, bearings and systems.
+- **Journal and jump timing.** Waterfall markers show game events and
+  hyperspace intervals. The app logs jump milestones and flags unusual
+  durations. Capture sidecars include nearby raw events, source filenames,
+  byte offsets and a configurable audio timing offset. Route latency remains
+  uncalibrated.
+- **Files and exports.** Private settings live in Application Support. The
+  capture library defaults to `~/Documents/ED Compass`. **Export** saves audio,
+  a JSON sidecar and a combined logarithmic PNG without a save dialog.
+- **Performance and tooling.** The fork caches grouped and paused views,
+  limits redraw work and handles long audio gaps with bounded memory. It
+  includes a [Core Audio probe](tools/audio-probe/README.md), updated Rust
+  dependencies, a Rust 1.98 baseline and CI for Windows and Apple Silicon.
+
+The default branch is `macos-port`. The `main` branch mirrors upstream.
+The Mac bundle is ad-hoc signed and unnotarized, for personal use only.
+There is no support or public distribution commitment. The original
+[MIT license](LICENSE) and author credits accompany the app.
+
+## Upstream Windows README
+
+The original README follows unchanged. Its Windows installer, per-program
+capture, cockpit overlay and automatic updates apply to Windows only. The
+Mac app never accesses the game window. To update it, rebuild from `macos-port`.
+
+---
+
+<!-- upstream-readme -->
 <h1 align="center">
   <img src="docs/images/ed-compass-banner.png" alt="ED-Compass — Elite Dangerous audio steganography detector" width="820">
 </h1>
-
-> [!NOTE]
-> This fork's default `macos-port` branch contains a personal-use native Apple
-> Silicon port. It is ad-hoc signed, unnotarized, and carries no support or
-> general-distribution commitment. See
-> [`docs/macos-port/usage.md`](docs/macos-port/usage.md) for the Mac workflow.
-> The `main` branch remains a clean mirror of the original Windows project.
 
 **Elite Dangerous hides signals in its audio. This listens for them while you fly.**
 
@@ -20,9 +69,6 @@
 
 > [!IMPORTANT]
 > ## BETA RELEASE
->
-> The following beta status describes the upstream Windows project. The Mac
-> fork retains the personal-use scope and limitations described above.
 >
 > The application is stable, and your settings and recordings carry forward from
 > one version to the next. What it *detects* is still provisional: detector
@@ -176,7 +222,7 @@ by its own microphone-equivalent and detected as a signal.
 Settings and recordings stay in that folder. The portable copy doesn't update
 itself — when a new version is out, it points you to the download instead.
 
-**Does it update itself?** On Windows, when you installed it with the installer, yes — but
+**Does it update itself?** When you installed it with the installer, yes — but
 only when you say so. A banner at the top of the window offers a new version;
 one click downloads it, checks it, installs it and reopens ED-Compass. To stop
 it checking at all, set `check_for_updates = false` in `config.toml`.
