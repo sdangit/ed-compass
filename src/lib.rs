@@ -12,6 +12,7 @@ pub mod config;
 pub mod game_window;
 pub mod journal;
 pub mod jump_timing;
+pub mod muted_bands;
 pub mod pipeline;
 pub mod retention;
 pub mod single_instance;

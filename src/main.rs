@@ -1053,6 +1053,8 @@ fn main() -> Result<()> {
         migrate_legacy_config(&config_path);
     }
     let mut cfg = Config::load_or_create(&config_path)?;
+    cfg.ignore_bands =
+        ed_compass::muted_bands::load(&ed_compass::muted_bands::path_beside(&config_path));
     if let Some(device) = &cli.device
         && cfg.device != *device
     {

@@ -112,6 +112,16 @@ dialog.
 
 ## Waterfall view
 
+Drag up or down with the primary button in any main waterfall lane to mute a
+frequency range. The preview shows the range in Hz. Releasing the button
+shades that band across all lanes and excludes it from detection. The audio
+recording is unchanged. Select **clear** below the channel meters to remove
+all mutes.
+
+Starting with v0.6.5, mutes live in `muted-bands.toml` beside `config.toml`.
+If you used `ignore_bands` in an older configuration, recreate those bands
+with the drag gesture. The old entries are ignored.
+
 The **Scale** dropdown beside the time and frequency controls changes the main
 waterfall between **Logarithmic** and **Linear** frequency projection. Logarithmic
 is the default; Linear is most useful after narrowing the displayed frequency
