@@ -742,3 +742,38 @@ run from the bundle wrote a FLAC capture, JSON sidecar, and PNG export.
 The [mirror's Windows check](https://github.com/sdangit/ed-compass/actions/runs/47245637206)
 passed at `e9687e6`. Both the Windows and Apple Silicon jobs passed for the
 [integration merge](https://github.com/sdangit/ed-compass/actions/runs/47245968395).
+
+## 2026-12-14 — upstream v0.6.5 synchronization
+
+Fast-forwarded `main` from `e9687e6` to `c2da358` and merged it into
+`macos-port` at `142f9f6`. The merge preserves explicit Core Audio device
+selection and journal timing. A mute drag belongs to the waterfall lane
+where it started, so rendering another lane cannot cancel the gesture.
+Headless gesture tests skip native menu creation and discard unused egui
+texture updates. A regression covers dragging out of the second lane.
+
+All 499 tests passed on Rust 1.100.1, along with formatting, strict Clippy
+and whitespace checks. Cargo reported the existing Mac manifest warnings
+for `arc-swap` and `winresource`. Packaging verified the arm64 bundle, plist
+and ad-hoc signature. The bundled MIT notice matched the root license.
+
+The bundled app completed a 60-second headless Landscape run and produced a
+FLAC capture, JSON sidecar and 8192 × 568 PNG. The built-in tightbeam source
+alone produced no symbols in either 40-second run. For a positive control,
+the same stereo WAV with 15 seconds of silence followed by 25 seconds of
+1200/2400 Hz keying was analyzed twice. With identical configuration files,
+the unmuted run reported 0.96 confidence and wrote one capture. A saved
+1000–2600 Hz band in `muted-bands.toml` suppressed all symbols and captures.
+
+Commit `df6a2a3` moves the fork summary above the upstream README. The
+remaining 12,697 bytes matched `main:README.md` exactly. The owner deferred
+the live test of bundled launch, Loopback analysis and reconnect, stacked
+lane muting, persistence across relaunch, clearing and capture/PNG export
+with journal context.
+
+The [mirror Windows job](https://github.com/sdangit/ed-compass/actions/runs/49374716282)
+passed at `c2da358`. The [integration run](https://github.com/sdangit/ed-compass/actions/runs/49375402831)
+at `df6a2a3` passed Windows, including the headless soak. GitHub cancelled
+both Mac attempts before any steps ran because it could not allocate a hosted
+arm64 runner. The overall run is red. Native Mac CI and artifact upload
+remain unverified for this sync.
